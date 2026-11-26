@@ -108,9 +108,9 @@ class BitsMap {
         }
 
         override fun visitBitStmt(ctx: BitsmapParser.BitStmtContext) {
-            val scales = mutableListOf<ScaleCommand>()
             val rotates = mutableListOf<RotateCommand>()
             val moves = mutableListOf<MoveCommand>()
+            val scales = mutableListOf<ScaleCommand>()
             val anim = mutableListOf<AnimCommand>()
 
             var flow: FlowCommand? = null
@@ -168,6 +168,14 @@ class BitsMap {
                         val animValue = field.animField()!!.STRING().text.removeSurrounding("\"")
                         anim += AnimCommand(id = animValue)
                     }
+                    field.rotateField() != null -> {
+                        val rotate = field.rotateField()!!
+                        val axes = TransformParams("rotate").apply { fill(rotate, rotate.params(), ::fail) }
+                        rotates += RotateCommand(
+                            bone = rotate.bone().STRING().text.removeSurrounding("\""),
+                            target = Coords3(x = axes.x.value, y = axes.y.value, z = axes.z.value)
+                        )
+                    }
                     field.moveField() != null -> {
                         val move = field.moveField()!!
                         val axes = TransformParams("move").apply { fill(move, move.params(), ::fail) }
@@ -181,14 +189,6 @@ class BitsMap {
                         val axes = TransformParams("scale").apply { fill(scale, scale.params(), ::fail) }
                         scales += ScaleCommand(
                             bone = scale.bone().STRING().text.removeSurrounding("\""),
-                            target = Coords3(x = axes.x.value, y = axes.y.value, z = axes.z.value)
-                        )
-                    }
-                    field.rotateField() != null -> {
-                        val rotate = field.rotateField()!!
-                        val axes = TransformParams("rotate").apply { fill(rotate, rotate.params(), ::fail) }
-                        rotates += RotateCommand(
-                            bone = rotate.bone().STRING().text.removeSurrounding("\""),
                             target = Coords3(x = axes.x.value, y = axes.y.value, z = axes.z.value)
                         )
                     }

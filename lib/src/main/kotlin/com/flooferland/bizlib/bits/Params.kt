@@ -75,7 +75,8 @@ abstract class ParamSet(val field: String) {
             listOf(
                 FlowParams(),
                 TransformParams("rotate"),
-                TransformParams("move")
+                TransformParams("move"),
+                TransformParams("scale"),
             ).associateBy { it.field }
         }
         fun init() { registry }

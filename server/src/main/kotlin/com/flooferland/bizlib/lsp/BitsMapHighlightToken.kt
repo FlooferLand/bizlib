@@ -15,7 +15,7 @@ enum class BitsMapHighlightToken {
         fun get(text: String) = when (text) {
             "set", "any", "version",
             "linear", "ease-in", "servo", "pneumatic", "effect" -> Keyword
-            "flow", "move", "rotate", "anim", "wigglemul", "type", "hold" -> Function
+            "flow", "move", "scale", "rotate", "anim", "wigglemul", "type", "hold" -> Function
             "x", "y", "z" -> Property
             in CompiledBitmaps.ids -> Property
             else -> null

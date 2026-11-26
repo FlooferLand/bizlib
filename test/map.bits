@@ -4,6 +4,7 @@ set rae beach_bear
 
 rae 16bd, faz 33 {
 	flow 1.6
+	scale "Jaw" x:1.5
 	rotate "Jaw" x:-25.5
 }
 

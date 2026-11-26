@@ -5,8 +5,9 @@ data class BitMappingData(
     val oldFlow: OldFlowCommand?,
     val name: String? = null,
 
-    val rotates: List<RotateCommand> = listOf(),
     val moves: List<MoveCommand> = listOf(),
+    val scales: List<ScaleCommand> = listOf(),
+    val rotates: List<RotateCommand> = listOf(),
     val anim: List<AnimCommand> = listOf(),
     val type: MoveType,
     val hold: BooleanType,
@@ -51,6 +52,11 @@ data class AnimCommand(
     val id: String? = null,
     val on: String? = null,
     val off: String? = null
+)
+
+data class ScaleCommand(
+    val bone: String,
+    val target: Coords3
 )
 
 data class RotateCommand(

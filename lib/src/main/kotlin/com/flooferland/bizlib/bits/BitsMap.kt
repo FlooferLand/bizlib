@@ -7,7 +7,6 @@ import com.flooferland.bizlib.position
 import org.antlr.v4.runtime.*
 import org.antlr.v4.runtime.tree.ParseTree
 import java.io.InputStream
-import org.antlr.v4.runtime.atn.PredictionMode
 
 // TODO: Add thorough error throwing to tell the user why something doesn't work
 
@@ -109,6 +108,7 @@ class BitsMap {
         }
 
         override fun visitBitStmt(ctx: BitsmapParser.BitStmtContext) {
+            val scales = mutableListOf<ScaleCommand>()
             val rotates = mutableListOf<RotateCommand>()
             val moves = mutableListOf<MoveCommand>()
             val anim = mutableListOf<AnimCommand>()
@@ -168,19 +168,27 @@ class BitsMap {
                         val animValue = field.animField()!!.STRING().text.removeSurrounding("\"")
                         anim += AnimCommand(id = animValue)
                     }
-                    field.rotateField() != null -> {
-                        val rotate = field.rotateField()!!
-                        val axes = TransformParams("rotate").apply { fill(rotate, rotate.params(), ::fail) }
-                        rotates += RotateCommand(
-                            bone = rotate.bone().STRING().text.removeSurrounding("\""),
-                            target = Coords3(x = axes.x.value, y = axes.y.value, z = axes.z.value)
-                        )
-                    }
                     field.moveField() != null -> {
                         val move = field.moveField()!!
                         val axes = TransformParams("move").apply { fill(move, move.params(), ::fail) }
                         moves += MoveCommand(
                             bone = move.bone().STRING().text.removeSurrounding("\""),
+                            target = Coords3(x = axes.x.value, y = axes.y.value, z = axes.z.value)
+                        )
+                    }
+                    field.scaleField() != null -> {
+                        val scale = field.scaleField()!!
+                        val axes = TransformParams("scale").apply { fill(scale, scale.params(), ::fail) }
+                        scales += ScaleCommand(
+                            bone = scale.bone().STRING().text.removeSurrounding("\""),
+                            target = Coords3(x = axes.x.value, y = axes.y.value, z = axes.z.value)
+                        )
+                    }
+                    field.rotateField() != null -> {
+                        val rotate = field.rotateField()!!
+                        val axes = TransformParams("rotate").apply { fill(rotate, rotate.params(), ::fail) }
+                        rotates += RotateCommand(
+                            bone = rotate.bone().STRING().text.removeSurrounding("\""),
                             target = Coords3(x = axes.x.value, y = axes.y.value, z = axes.z.value)
                         )
                     }
@@ -209,8 +217,9 @@ class BitsMap {
                 val mapping = BitMappingData(
                     flow = flow,
                     oldFlow = oldFlow,
-                    rotates = rotates,
                     moves = moves,
+                    scales = scales,
+                    rotates = rotates,
                     anim = anim,
                     type = type,
                     hold = hold,

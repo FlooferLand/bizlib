@@ -7,7 +7,7 @@ setStmt: 'set' map fixture?;
 // Bit statement
 bitStmt: mappedMovement (',' mappedMovement)* '{' bitField+ '}';
 bitField:
-	flowField | animField | rotateField | moveField | typeField | holdField | wiggleMulField
+	flowField | animField | rotateField | moveField | scaleField | typeField | holdField | wiggleMulField
 ;
 
 // Bit fields
@@ -15,6 +15,7 @@ flowField: 'flow' (oldFlowFieldParams | params);
 animField: 'anim' STRING;
 rotateField: 'rotate' bone params;
 moveField: 'move' bone params;
+scaleField: 'scale' bone params;
 typeField: 'type' MOVE_TYPE;
 holdField: 'hold' BOOLEAN;
 wiggleMulField: 'wigglemul' num;

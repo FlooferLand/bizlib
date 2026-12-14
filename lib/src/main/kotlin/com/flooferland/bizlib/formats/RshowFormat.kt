@@ -3,6 +3,7 @@ package com.flooferland.bizlib.formats
 import com.flooferland.bizlib.BizlibNative
 import com.flooferland.bizlib.IShowFormat
 import com.flooferland.bizlib.RawShowData
+import com.flooferland.bizlib.nrbf.Nrbf
 import com.flooferland.bizlib.nrbf.NrbfEncoder
 import com.flooferland.bizlib.nrbf.PrimitiveType
 import com.sun.jna.Memory

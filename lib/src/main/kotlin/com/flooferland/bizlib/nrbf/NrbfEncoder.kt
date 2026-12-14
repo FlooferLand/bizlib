@@ -5,9 +5,9 @@ import java.io.OutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-class NrbfEncoder(out: OutputStream, val order: ByteOrder = ByteOrder.LITTLE_ENDIAN, block: (NrbfEncoder.() -> Unit)? = null) : AutoCloseable {
+class NrbfEncoder(out: OutputStream, block: (NrbfEncoder.() -> Unit)? = null) : AutoCloseable {
     val output: DataOutputStream = DataOutputStream(out)
-    val intBuffer: ByteBuffer = ByteBuffer.allocate(4).order(order)
+    val intBuffer: ByteBuffer = ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN)
 
     var libraryId = 0
 
@@ -61,7 +61,7 @@ class NrbfEncoder(out: OutputStream, val order: ByteOrder = ByteOrder.LITTLE_END
         arraySinglePrimitive(id, v.size, PrimitiveType.Byte, v)
     }
     fun arraySinglePrimitive(id: Int, v: IntArray) {
-        val data = ByteBuffer.allocate(v.size * Int.SIZE_BYTES).order(order)
+        val data = ByteBuffer.allocate(v.size * Int.SIZE_BYTES).order(ByteOrder.LITTLE_ENDIAN)
         v.forEach { data.putInt(it) }
         arraySinglePrimitive(id, v.size, PrimitiveType.Int32, data.array())
     }
@@ -89,7 +89,7 @@ class NrbfEncoder(out: OutputStream, val order: ByteOrder = ByteOrder.LITTLE_END
 
     private fun memberTypeInfo(members: Array<ArrayMember>) {
         members.forEach { _ -> byte(BinaryType.PrimitiveArray.id) }
-        members.forEach { byte(it.type.id) }
+        members.forEach { v -> byte(v.type.id) }
     }
 
     fun clazz(name: String, members: Array<ArrayMember>) {

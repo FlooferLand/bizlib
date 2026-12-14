@@ -1,3 +1,4 @@
+import com.flooferland.bizlib.formats.KotlinRshowFormat
 import com.flooferland.bizlib.formats.RshowFormat
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.concurrency.TestExecutionMode
@@ -19,7 +20,7 @@ class RshwTest : FunSpec({
 
     context("Test a ton of files").config(enabledIf = { showDir != null }) {
         if (showDir != null) showDir should exist()
-        val format = RshowFormat()
+        val format = KotlinRshowFormat()
         val shows = showDir!!.listFiles { with(it.extension) { this != "shw" && endsWith("shw") } }
 
         for (show in requireNotNull(shows)) {

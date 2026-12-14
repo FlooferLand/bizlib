@@ -22,10 +22,15 @@ enum class RecordType {
     ArraySingleString,
     BinaryMethodCall,
     BinaryMethodReturn;
+
     val id get() = ordinal
+    companion object {
+        fun fromId(id: Int) = RecordType.entries[id]
+    }
 }
 
 enum class PrimitiveType {
+    _,
     Boolean,
     Byte,
     Char,
@@ -44,7 +49,10 @@ enum class PrimitiveType {
     UInt64,
     Null,
     String;
-    val id get() = ordinal + 1
+    val id get() = ordinal
+    companion object {
+        fun fromId(id: Int) = PrimitiveType.entries[id]
+    }
 }
 
 enum class BinaryType {
@@ -57,6 +65,9 @@ enum class BinaryType {
     StringArray,
     PrimitiveArray;
     val id get() = ordinal
+    companion object {
+        fun fromId(id: Int) = BinaryType.entries[id]
+    }
 }
 
 

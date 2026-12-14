@@ -68,6 +68,8 @@ sourceSets.main {
 
 tasks.test {
     useJUnitPlatform()
+    minHeapSize = "4G"
+    maxHeapSize = "6G"
     testLogging {
         showStandardStreams = true
         events()

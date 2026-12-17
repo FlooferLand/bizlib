@@ -20,7 +20,7 @@ class RshwTest : FunSpec({
 
     context("Test a ton of files").config(enabledIf = { showDir != null }) {
         if (showDir != null) showDir should exist()
-        val format = KotlinRshowFormat()
+        val format = RshowFormat()
         val shows = showDir!!.listFiles { with(it.extension) { this != "shw" && endsWith("shw") } }
 
         for (show in requireNotNull(shows)) {

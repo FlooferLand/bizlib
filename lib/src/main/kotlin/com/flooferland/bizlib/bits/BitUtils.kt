@@ -1,5 +1,6 @@
 package com.flooferland.bizlib.bits
 
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 
 typealias FixtureName = String
@@ -15,12 +16,18 @@ object BitUtils {
     private val bitmapCache = mutableMapOf<String, FixtureMap?>()
     private val drawerBit = Regex("""(\d+)(td|bd)""")
 
+    @OptIn(ExperimentalSerializationApi::class)
+    private val json = Json { allowTrailingComma = true }
+
+    var lastError: Throwable? = null
+
     /** Returns null if the bitmap does not exist, or if it could not be parsed */
     fun readBitmap(name: String, recache: Boolean = false): FixtureMap? {
         if (name in bitmapCache && !recache) return bitmapCache[name]
-        return run {
+        val map = run {
             val text = this::class.java.classLoader.getResource("bitmaps/$name.json")?.readText() ?: return@run null
-            val json = runCatching { Json.decodeFromString<Map<String, UShort>>(text) }.getOrNull() ?: return@run null
+            val result = runCatching { json.decodeFromString<Map<String, UShort>>(text) }.onFailure { lastError = it }
+            val json = result.getOrNull() ?: return@run null
             val map = FixtureMap()
             for ((key, value) in json) {
                 val keySplit = key.split('.', limit = 2)
@@ -32,6 +39,7 @@ object BitUtils {
             }
             map
         }.also { bitmapCache[name] = it }
+        return map
     }
 
     fun parseBitId(text: String): UShort? {

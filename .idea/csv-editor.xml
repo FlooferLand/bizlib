@@ -10,7 +10,21 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="E:\Downloads\rae_extra.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
         <entry key="\lib\src\main\resources\bitmaps\cec.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
+        <entry key="\lib\src\main\resources\bitmaps\cec_ptt.csv">
           <value>
             <Attribute>
               <option name="separator" value="," />

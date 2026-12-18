@@ -1,0 +1,127 @@
+1,Chuck,Mouth
+2,Chuck,Head Left
+3,Chuck,Head Right
+4,Chuck,Head Up
+5,Chuck,Eyes Right
+6,Chuck,Eyelids
+7,Chuck,Right Arm
+8,Chuck,Eyes Left
+9,Props,Bird Mouth
+10,Props,Bird Rock
+11,,
+12,,
+13,,
+14,,
+15,Jasper,Mouth
+16,Jasper,Head Left
+17,Jasper,Head Right
+18,Jasper,Head Up
+19,Jasper,Eyes Right
+20,Jasper,Eyelids
+21,Jasper,Strum
+22,Jasper,Eyes Left
+23,,
+24,,
+25,,
+26,,
+27,,
+28,,
+29,Pasqually,Mouth
+30,Pasqually,Head Left
+31,Pasqually,Head Right
+32,Pasqually,Hands
+33,Pasqually,Eyes Right
+34,Pasqually,Eyelids
+35,Pasqually,Mustache
+36,Pasqually,Eyes Left
+37,Pasqually,Door
+38,,
+39,,
+40,,
+41,,
+42,,
+43,Munch,Mouth
+44,Munch,Head Left
+45,Munch,Head Right
+46,Munch,Left Arm
+47,Munch,Eyes Right
+48,Munch,Eyelids
+49,Munch,Right Arm
+50,Munch,Eyes Left
+51,Munch,Door
+52,,
+53,,
+54,,
+55,,
+56,,
+57,Guest,Mouth
+58,Guest,Head Left
+59,Guest,Head Right
+60,Guest,Head Up
+61,Guest,Eyes Right
+62,Guest,Eyelids
+63,Guest,Hand
+64,Guest,Eyes Left
+65,Special,House Lights Dim
+66,Props,Flag USA
+67,Props,Flag Confederate
+68,Props,Flag State
+69,Props,Flag CEC
+70,Props,Flag Italy
+71,Props,Band Cowbell
+72,Props,Band Large Block
+73,Props,Band Medium Block
+74,Props,Band Tambouine
+75,Props,Band Bass Drum
+76,Props,Band Snare Drum
+77,Props,Band Triangle
+78,Props,Band Cymbal
+79,Props,Band Large Pan
+80,Props,Band Medium Pan
+81,Props,Band Small Pan
+82,Props,Lights Razzle
+83,Props,Clapper Clap
+84,Props,Clapper Elephant
+85,Props,Clapper Spotlight
+86,Stage Lights,Lights Introduction
+87,Stage Lights,Pasqually Flood Light
+88,Spot Lights,Pasqually Spot Light
+89,Stage Lights,Guest Flood Light
+90,Spot Lights,Guest Spot Light
+91,Stage Lights,Chuck Flood Light 1
+92,Spot Lights,Chuck Spot Light
+93,Stage Lights,Chuck Flood Light 2
+94,Stage Lights,Jasper Flood Light
+95,Spot Lights,Jasper Spot Light
+96,Stage Lights,Munch Flood Light
+97,Spot Lights,Munch Spot Light
+98,Stage Lights,Bird Flood Light
+99,Spot Lights,Bird Spot Light
+100,,
+101,Stage Lights,Lights Valence Left
+102,Stage Lights,Lights Valence Left Center
+103,Stage Lights,Lights Valence Center
+104,Stage Lights,Lights Valence Right Center
+105,Stage Lights,Lights Valence Right
+106,Stage Lights,Lights Red Left
+107,Stage Lights,Lights Amber Left
+108,Stage Lights,Lights Blue Left
+109,Stage Lights,Lights Red Center
+110,Stage Lights,Lights Amber Center
+111,Stage Lights,Lights Blue Center
+112,Stage Lights,Lights Red Right
+113,Stage Lights,Lights Amber Right
+114,Stage Lights,Lights Blue Right
+115,Stage Lights,Chuck Top Blue Lights
+116,,
+117,,
+118,,
+119,,
+120,,
+121,,
+122,,
+123,,
+124,,
+125,,
+126,,
+127,,

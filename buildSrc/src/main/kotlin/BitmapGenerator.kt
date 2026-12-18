@@ -30,10 +30,33 @@ abstract class BitmapGeneratorTask : DefaultTask() {
     }
 
     fun compileKotlin(kotlinFile: File, bitmapFiles: Sequence<File>) {
-        val names = bitmapFiles.map { it.nameWithoutExtension }.filter { !it.endsWith("_old") }
+        val ids = mutableSetOf<String>()
+        val variants = mutableMapOf<String, MutableSet<String>>()
+        for (file in bitmapFiles) {
+            val filename = file.nameWithoutExtension
+            if (filename.endsWith("_old")) continue
+
+            val split = filename.split('_', limit = 2)
+            val name = split.getOrNull(0) ?: filename
+            val variant = split.getOrNull(1)
+
+            ids += name
+            variant?.let {
+                val variant = variants.getOrPut(name) { mutableSetOf() }
+                variant += it
+            }
+        }
+
+        fun str(it: String) = "\"${it}\""
         val kotlin = """
+            @file:Suppress("unused")
+            
+            /** This file is generated at compile-time. Mainly exists because Java has no nice way to list directories */
             object CompiledBitmaps {
-                val ids = hashSetOf(${names.joinToString(", ") { "\"${it}\"" }})
+                val ids = mutableSetOf(${ids.joinToString(", ") { str(it) }})
+                val variants = mutableMapOf(
+                    ${variants.map { (k, v) -> "${str(k)} to mutableSetOf(${v.joinToString(", ") { str(it) }})" }.joinToString(", ")}
+                )
             }
         """.trimIndent()
         kotlinFile.parentFile?.mkdirs()

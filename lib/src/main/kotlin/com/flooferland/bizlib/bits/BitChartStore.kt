@@ -5,13 +5,14 @@ import com.flooferland.bizlib.FixtureName
 import com.flooferland.bizlib.types.Fixture
 import com.flooferland.bizlib.types.FixtureMovements
 import com.flooferland.bizlib.types.NamedBit
-import java.util.SortedMap
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
 import kotlin.collections.mutableMapOf
 
 object BitChartStore {
     private val charts = mutableMapOf<ChartId, Data>()
+    var loaded = setOf<ChartId>()
+        private set
 
     @OptIn(ExperimentalSerializationApi::class)
     private val json = Json { allowTrailingComma = true }
@@ -19,7 +20,8 @@ object BitChartStore {
     data class Data(
         val fixtures: Map<FixtureName, Fixture>?,
         val bits: Map<UShort, FixtureMovements>,
-        val variants: Map<String, Data>
+        val variants: Map<String, Data>,
+        val old: Data?
     ) {
         fun fixture(id: FixtureName) = fixtures?.get(id)
     }
@@ -27,18 +29,34 @@ object BitChartStore {
     val folder get() = "bitmaps"
     fun getPath(id: ChartId) = "$folder/$id.json"
 
+    fun has(id: ChartId): Boolean {
+        return id in charts
+    }
+
     fun get(id: ChartId): Data? {
         return charts[id]
     }
 
-    @Throws(Exception::class)
-    fun load(id: ChartId) {
-        val text = this::class.java.classLoader.getResource(getPath(id))?.readText() ?: error("Failed to find chart ID '$id'")
-        val json = json.decodeFromString<Map<String, UShort>>(text)
-        charts[id] = parse(id, json)
+    fun getOld(id: ChartId): Data? {
+        return get(id)?.old
     }
 
-    private fun parse(id: ChartId, json: Map<String, UShort>): Data {
+    @Throws(Exception::class)
+    fun init(id: ChartId) {
+        val variants = CompiledBitmaps.variants[id].orEmpty().associateWith { load("${id}_${it}") }
+        val data = load(id, variants)
+        charts[id] = data
+        loaded += id
+    }
+
+    @Throws(Exception::class)
+    private fun load(id: ChartId, variants: Map<String, Data> = emptyMap()): Data {
+        val text = this::class.java.classLoader.getResource(getPath(id))?.readText() ?: error("Failed to find chart ID '$id'")
+        val json = json.decodeFromString<Map<String, UShort>>(text)
+        return parse(id, json, variants)
+    }
+
+    private fun parse(id: ChartId, json: Map<String, UShort>, variants: Map<String, Data> = emptyMap()): Data {
         val fixtures = mutableMapOf<FixtureName, Fixture>()
         val bits = sortedMapOf<UShort, FixtureMovements>()
 
@@ -61,7 +79,8 @@ object BitChartStore {
         return Data(
             fixtures = fixtures,
             bits = bits,
-            variants = mutableMapOf()
+            variants = variants.filter { it.key != "old" },
+            old = variants.entries.firstOrNull { it.key == "old" }?.value
         )
     }
 }

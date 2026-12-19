@@ -1,5 +1,4 @@
 import com.flooferland.bizlib.bits.BitChartStore
-import com.flooferland.bizlib.bits.BitUtils
 import io.kotest.assertions.fail
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.equals.shouldEqual
@@ -18,7 +17,7 @@ class BitchartTest : FunSpec({
 
         for (id in CompiledBitmaps.ids) {
             test("Load and cache $id") {
-                BitChartStore.load(id)
+                BitChartStore.init(id)
                 println("Loaded chart '$id'")
 
                 val chart = BitChartStore.get(id)
@@ -34,6 +33,10 @@ class BitchartTest : FunSpec({
                 } else {
                     fail("Chart $id should not be null")
                 }
+
+                val old = BitChartStore.loaded.any { it.endsWith("_old") } || BitChartStore.has("${id}_old")
+                if (old) fail("Old charts should not be registered as charts!")
+                BitChartStore.get(id)?.hashCode() shouldNotBe BitChartStore.getOld(id).hashCode()
             }
         }
     }

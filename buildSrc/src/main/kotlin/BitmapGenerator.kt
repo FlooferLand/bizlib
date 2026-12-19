@@ -34,7 +34,6 @@ abstract class BitmapGeneratorTask : DefaultTask() {
         val variants = mutableMapOf<String, MutableSet<String>>()
         for (file in bitmapFiles) {
             val filename = file.nameWithoutExtension
-            if (filename.endsWith("_old")) continue
 
             val split = filename.split('_', limit = 2)
             val name = split.getOrNull(0) ?: filename

@@ -88,24 +88,28 @@ class BitsMap {
         }
 
         override fun visitSetStmt(ctx: BitsmapParser.SetStmtContext) {
-            val mapKey = ctx.map().text
+            val chartId = ctx.map().text
 
-            BitChartStore.get(mapKey)?.let { bitmaps[mapKey] = it }
-            BitChartStore.get("${mapKey}_old")?.let { oldBitmaps[mapKey] = it }
+            BitChartStore.get(chartId)?.let { bitmaps[chartId] = it }
+            BitChartStore.getOld(chartId)?.let { oldBitmaps[chartId] = it }
 
-            if (mapKey !in bitmaps && mapKey !in oldBitmaps)
-                addWarn(ctx.map(), "Unknown map '$mapKey'.")
+            if (chartId !in bitmaps && chartId !in oldBitmaps)
+                addWarn(ctx.map(), "Unknown map '$chartId'. (Available: ${BitChartStore.loaded.joinToString()}")
 
             ctx.fixture()?.let { fixture ->
                 val fixtureName = fixture.ID().text
-                val current = bitmaps[mapKey]?.fixtures?.keys.orEmpty()
-                val legacy = oldBitmaps[mapKey]?.fixtures?.keys.orEmpty()
+                val current = bitmaps[chartId]?.fixtures?.keys.orEmpty()
+                val legacy = oldBitmaps[chartId]?.fixtures?.keys.orEmpty()
                 when {
                     fixtureName in current || (current + legacy).isEmpty() -> Unit
                     fixtureName in legacy -> addWarn(fixture, "Fixture '$fixtureName' only exists in the old bitmap. Please migrate to the new fixture names.")
-                    else -> addWarn(fixture, "Unknown fixture '$fixtureName'." + if (current.size in 1..2) " Expected one of: ${current.joinToString()}." else "")
+                    else -> {
+                        var text = "Unknown fixture '$fixtureName'."
+                        text += " Expected one of: ${current.joinToString()}."
+                        addWarn(fixture, text)
+                    }
                 }
-                fixtureMap[mapKey] = fixtureName
+                fixtureMap[chartId] = fixtureName
             }
             super.visitSetStmt(ctx)
         }
@@ -251,14 +255,14 @@ class BitsMap {
                             return
                         }
                         val oldBitmapWarn = "A movement from the old bitmap was found being used for '${map}.${fixtureName}'. Please migrate your addon to use numerical bit IDs!"
-                        val data = bitmaps[map]
+                        bitmaps[map]
                             ?: oldBitmaps[map]?.also { addWarn(bitCtx, oldBitmapWarn) }
                             ?: run {
                                 addError(bitCtx, "No bitmap found for '${map}'. Consider using explicit bitmaps and bit IDs instead of bit names")
                                 return
                             }
 
-                        data.fixture(fixtureName)?.namesToBits?.get(moveName)
+                        bitmaps[map]?.fixture(fixtureName)?.namesToBits?.get(moveName)
                             ?: oldBitmaps[map]?.fixture(fixtureName)?.namesToBits?.get(moveName)?.also { addWarn(bitCtx, oldBitmapWarn) }
                             ?: run {
                                 addError(bitCtx, "No move with the name '${moveName}' was found for fixture '${fixtureName}'")
@@ -269,7 +273,7 @@ class BitsMap {
                     bitMovements.getOrPut(map) { mutableMapOf() }.also { it[bit] = mapping }
                     bitMovements.getOrPut(extraMap) { mutableMapOf() }.also { it[bit] = mapping }
                 }
-1
+
                 if (map == "any") {  // Adding all maps
                     fixtureMap.forEach { (mapKey, fixtureName) -> add(mapKey, fixtureName, extraMap = "any") }
                 } else {

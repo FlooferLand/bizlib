@@ -1,5 +1,6 @@
 package com.flooferland.bizlib.lsp
 
+import com.flooferland.bizlib.bits.BitChartStore
 import com.flooferland.bizlib.bits.ParamSet
 import java.util.concurrent.CompletableFuture
 import org.eclipse.lsp4j.CompletionOptions
@@ -23,6 +24,9 @@ class BitsMapLanguageServer : LanguageServer, LanguageClientAware {
 
     override fun initialize(params: InitializeParams): CompletableFuture<InitializeResult> {
         runCatching { ParamSet.init() }.exceptionOrNull()?.printStackTrace()
+        CompiledBitmaps.ids.forEach {
+            BitChartStore.init(it)
+        }
         val capabilities = ServerCapabilities().apply {
             textDocumentSync = Either.forLeft(TextDocumentSyncKind.Full)
             completionProvider = CompletionOptions(false, listOf(".", " ", "\n"))

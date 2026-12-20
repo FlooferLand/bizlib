@@ -1,0 +1,7 @@
+set cec chuck
+
+cec 1 {
+	flow speed in:0.3 out:0.3
+	flow accel in:1.0 out:1.0
+    rotate "jaw" x:-25
+}

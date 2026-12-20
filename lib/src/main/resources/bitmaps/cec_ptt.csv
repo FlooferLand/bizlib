@@ -1,3 +1,4 @@
+Bit,Fixture,Action
 1,Chuck,Mouth
 2,Chuck,Head Left
 3,Chuck,Head Right
@@ -12,116 +13,289 @@
 12,,
 13,,
 14,,
-15,Jasper,Mouth
-16,Jasper,Head Left
-17,Jasper,Head Right
-18,Jasper,Head Up
-19,Jasper,Eyes Right
-20,Jasper,Eyelids
-21,Jasper,Strum
-22,Jasper,Eyes Left
-23,,
-24,,
+15,,
+16,,
+17,Jasper,Mouth
+18,Jasper,Head Left
+19,Jasper,Head Right
+20,Jasper,Head Up
+21,Jasper,Eyes Right
+22,Jasper,Eyelids
+23,Jasper,Strum
+24,Jasper,Eyes Left
 25,,
 26,,
 27,,
 28,,
-29,Pasqually,Mouth
-30,Pasqually,Head Left
-31,Pasqually,Head Right
-32,Pasqually,Hands
-33,Pasqually,Eyes Right
-34,Pasqually,Eyelids
-35,Pasqually,Mustache
-36,Pasqually,Eyes Left
-37,Pasqually,Door
-38,,
-39,,
-40,,
-41,,
+29,,
+30,,
+31,,
+32,,
+33,Pasqually,Mouth
+34,Pasqually,Head Left
+35,Pasqually,Head Right
+36,Pasqually,Hands
+37,Pasqually,Eyes Right
+38,Pasqually,Eyelids
+39,Pasqually,Mustache
+40,Pasqually,Eyes Left
+41,Pasqually,Door
 42,,
-43,Munch,Mouth
-44,Munch,Head Left
-45,Munch,Head Right
-46,Munch,Left Arm
-47,Munch,Eyes Right
-48,Munch,Eyelids
-49,Munch,Right Arm
-50,Munch,Eyes Left
-51,Munch,Door
-52,,
-53,,
-54,,
-55,,
-56,,
-57,Guest,Mouth
-58,Guest,Head Left
-59,Guest,Head Right
-60,Guest,Head Up
-61,Guest,Eyes Right
-62,Guest,Eyelids
-63,Guest,Hand
-64,Guest,Eyes Left
-65,Special,House Lights Dim
-66,Props,Flag USA
-67,Props,Flag Confederate
-68,Props,Flag State
-69,Props,Flag CEC
-70,Props,Flag Italy
-71,Props,Band Cowbell
-72,Props,Band Large Block
-73,Props,Band Medium Block
-74,Props,Band Tambouine
-75,Props,Band Bass Drum
-76,Props,Band Snare Drum
-77,Props,Band Triangle
-78,Props,Band Cymbal
-79,Props,Band Large Pan
-80,Props,Band Medium Pan
-81,Props,Band Small Pan
-82,Props,Lights Razzle
-83,Props,Clapper Clap
-84,Props,Clapper Elephant
-85,Props,Clapper Spotlight
-86,Stage Lights,Lights Introduction
-87,Stage Lights,Pasqually Flood Light
-88,Spot Lights,Pasqually Spot Light
-89,Stage Lights,Guest Flood Light
-90,Spot Lights,Guest Spot Light
-91,Stage Lights,Chuck Flood Light 1
-92,Spot Lights,Chuck Spot Light
-93,Stage Lights,Chuck Flood Light 2
-94,Stage Lights,Jasper Flood Light
-95,Spot Lights,Jasper Spot Light
-96,Stage Lights,Munch Flood Light
-97,Spot Lights,Munch Spot Light
-98,Stage Lights,Bird Flood Light
-99,Spot Lights,Bird Spot Light
-100,,
-101,Stage Lights,Lights Valence Left
-102,Stage Lights,Lights Valence Left Center
-103,Stage Lights,Lights Valence Center
-104,Stage Lights,Lights Valence Right Center
-105,Stage Lights,Lights Valence Right
-106,Stage Lights,Lights Red Left
-107,Stage Lights,Lights Amber Left
-108,Stage Lights,Lights Blue Left
-109,Stage Lights,Lights Red Center
-110,Stage Lights,Lights Amber Center
-111,Stage Lights,Lights Blue Center
-112,Stage Lights,Lights Red Right
-113,Stage Lights,Lights Amber Right
-114,Stage Lights,Lights Blue Right
-115,Stage Lights,Chuck Top Blue Lights
-116,,
-117,,
-118,,
-119,,
-120,,
-121,,
-122,,
-123,,
-124,,
-125,,
-126,,
-127,,
+43,,
+44,,
+45,,
+46,,
+47,,
+48,,
+49,Munch,Mouth
+50,Munch,Head Left
+51,Munch,Head Right
+52,Munch,Left Arm
+53,Munch,Eyes Right
+54,Munch,Eyelids
+55,Munch,Right Arm
+56,Munch,Eyes Left
+57,Munch,Door
+58,,
+59,,
+60,,
+61,,
+62,,
+63,,
+64,,
+65,Guest,Mouth
+66,Guest,Head Left
+67,Guest,Head Right
+68,Guest,Head Up
+69,Guest,Eyes Right
+70,Guest,Eyelids
+71,Guest,Hand
+72,Guest,Eyes Left
+73,Special,House Lights Dim
+74,Props,Flag USA
+75,Props,Flag Confederate
+76,Props,Flag State
+77,Props,Flag CEC
+78,Props,Flag Italy
+79,Props,Band Cowbell
+80,Props,Band Large Block
+81,Props,Band Medium Block
+82,Props,Band Tambouine
+83,Props,Band Bass Drum
+84,Props,Band Snare Drum
+85,Props,Band Triangle
+86,Props,Band Cymbal
+87,Props,Band Large Pan
+88,Props,Band Medium Pan
+89,Props,Band Small Pan
+90,Props,Lights Razzle
+91,Props,Clapper Clap
+92,Props,Clapper Elephant
+93,Props,Clapper Spotlight
+94,,
+95,,
+96,,
+97,Spot Lights,Clapper Spot Light
+98,,
+99,Stage Lights,Pasqually Flood Light
+100,Spot Lights,Pasqually Spot Light
+101,Stage Lights,Guest Flood Light
+102,Spot Lights,Guest Spot Light
+103,Stage Lights,Chuck Flood Light 1
+104,Spot Lights,Chuck Spot Light
+105,Stage Lights,Chuck Flood Light 2
+106,Stage Lights,Jasper Flood Light
+107,Spot Lights,Jasper Spot Light
+108,Stage Lights,Munch Flood Light
+109,Spot Lights,Munch Spot Light
+110,Stage Lights,Bird Flood Light
+111,Spot Lights,Bird Spot Light
+112,,
+113,Stage Lights,Lights Valence Left
+114,Stage Lights,Lights Valence Left Center
+115,Stage Lights,Lights Valence Center
+116,Stage Lights,Lights Valence Right Center
+117,Stage Lights,Lights Valence Right
+118,Stage Lights,Lights Red Left
+119,Stage Lights,Lights Amber Left
+120,Stage Lights,Lights Blue Left
+121,Stage Lights,Lights Red Center
+122,Stage Lights,Lights Amber Center
+123,Stage Lights,Lights Blue Center
+124,Stage Lights,Lights Red Right
+125,Stage Lights,Lights Amber Right
+126,Stage Lights,Lights Blue Right
+127,Stage Lights,Chuck Top Blue Lights
+128,,
+129,,
+130,,
+131,,
+132,,
+133,,
+134,,
+135,,
+136,,
+137,,
+138,,
+139,,
+140,,
+141,,
+142,,
+143,,
+144,,
+145,,
+146,,
+147,,
+148,,
+149,,
+150,,
+151,,
+152,,
+153,,
+154,,
+155,,
+156,,
+157,,
+158,,
+159,,
+160,,
+161,,
+162,,
+163,,
+164,,
+165,,
+166,,
+167,,
+168,,
+169,,
+170,,
+171,,
+172,,
+173,,
+174,,
+175,,
+176,,
+177,,
+178,,
+179,,
+180,,
+181,,
+182,,
+183,,
+184,,
+185,,
+186,,
+187,,
+188,,
+189,,
+190,,
+191,,
+192,,
+193,,
+194,,
+195,,
+196,,
+197,,
+198,,
+199,,
+200,,
+201,,
+202,,
+203,,
+204,,
+205,,
+206,,
+207,,
+208,,
+209,,
+210,,
+211,,
+212,,
+213,,
+214,,
+215,,
+216,,
+217,,
+218,,
+219,,
+220,,
+221,,
+222,,
+223,,
+224,,
+225,,
+226,,
+227,,
+228,,
+229,,
+230,,
+231,,
+232,,
+233,,
+234,,
+235,,
+236,,
+237,,
+238,,
+239,,
+240,,
+241,,
+242,,
+243,,
+244,,
+245,,
+246,,
+247,,
+248,,
+249,,
+250,,
+251,,
+252,,
+253,,
+254,,
+255,,
+256,,
+257,,
+258,,
+259,,
+260,,
+261,,
+262,,
+263,,
+264,,
+265,,
+266,,
+267,,
+268,,
+269,,
+270,,
+271,,
+272,,
+273,,
+274,,
+275,,
+276,,
+277,,
+278,,
+279,,
+280,,
+281,,
+282,,
+283,,
+284,,
+285,,
+286,,
+287,,
+288,,
+289,,
+290,,
+291,,
+292,,
+293,,
+294,,
+295,,
+296,,
+297,,
+298,,
+299,,
+300,,

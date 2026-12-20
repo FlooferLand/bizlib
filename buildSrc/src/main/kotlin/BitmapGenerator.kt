@@ -75,6 +75,9 @@ abstract class BitmapGeneratorTask : DefaultTask() {
             for ((i, line) in lines.withIndex()) {
                 if (line.isEmpty()) continue
 
+                // CSV header
+                if (i == 0 && line.firstOrNull()?.isLetter() == true) continue
+
                 val split = line.split(',').toMutableList()
                 if (split.size == 1) split.add("")
                 split[0] = split[0].trim()

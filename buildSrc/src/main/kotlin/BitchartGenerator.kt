@@ -5,28 +5,28 @@ import org.gradle.api.tasks.TaskAction
 import java.io.File
 import org.gradle.api.file.DirectoryProperty
 
-abstract class BitmapGeneratorTask : DefaultTask() {
+abstract class BitchartGeneratorTask : DefaultTask() {
     @get:InputDirectory
-    abstract val bitmapDir: DirectoryProperty
+    abstract val bitchartDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val bitmapsGeneratedDir: DirectoryProperty
+    abstract val bitchartsGeneratedDir: DirectoryProperty
 
     @get:OutputDirectory
     abstract val sourceGeneratedDir: DirectoryProperty
 
     @TaskAction
     fun generate() {
-        val inputDir = bitmapDir.get().asFile
-        val generatedResDir = bitmapsGeneratedDir.get().asFile
-        val kotlinFile = sourceGeneratedDir.get().asFile.resolve("CompiledBitmaps.kt")
+        val inputDir = bitchartDir.get().asFile
+        val generatedResDir = bitchartsGeneratedDir.get().asFile
+        val kotlinFile = sourceGeneratedDir.get().asFile.resolve("CompiledBitcharts.kt")
 
-        val bitmapFiles = inputDir.listFiles()
+        val bitchartFiles = inputDir.listFiles()
             ?.asSequence().orEmpty()
             .filter { it.name.endsWith(".csv") }
             .sortedBy { it.name }
-        compileBitmaps(inputDir, generatedResDir, bitmapFiles)
-        compileKotlin(kotlinFile, bitmapFiles)
+        compileBitcharts(inputDir, generatedResDir, bitchartFiles)
+        compileKotlin(kotlinFile, bitchartFiles)
     }
 
     fun compileKotlin(kotlinFile: File, bitmapFiles: Sequence<File>) {
@@ -51,7 +51,7 @@ abstract class BitmapGeneratorTask : DefaultTask() {
             @file:Suppress("unused")
             
             /** This file is generated at compile-time. Mainly exists because Java has no nice way to list directories */
-            object CompiledBitmaps {
+            object CompiledBitcharts {
                 val ids = mutableSetOf(${ids.joinToString(", ") { str(it) }})
                 val variants = mutableMapOf(
                     ${variants.map { (k, v) -> "${str(k)} to mutableSetOf(${v.joinToString(", ") { str(it) }})" }.joinToString(", ")}
@@ -62,7 +62,7 @@ abstract class BitmapGeneratorTask : DefaultTask() {
         kotlinFile.writeText(kotlin)
     }
 
-    fun compileBitmaps(inputDir: File, generatedResDir: File, files: Sequence<File>) {
+    fun compileBitcharts(inputDir: File, generatedResDir: File, files: Sequence<File>) {
         for (file in files) {
             val file = File(inputDir, file.name)
             val lines = file.readLines()

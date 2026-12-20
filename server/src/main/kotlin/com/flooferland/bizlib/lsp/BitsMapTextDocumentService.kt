@@ -24,7 +24,7 @@ class BitsMapTextDocumentService : TextDocumentService {
     val documents = mutableMapOf<String, Document>()
 
     val completions: Map<Int, CompletionProvider> = mapOf(
-        BitsmapParser.RULE_map to { _, _ -> CompletionProviderValue(CompiledBitmaps.ids.toList()) },
+        BitsmapParser.RULE_map to { _, _ -> CompletionProviderValue(CompiledBitcharts.ids.toList()) },
         BitsmapParser.RULE_fixture to { ctx, doc -> CompletionProviderValue(doc.findFixtures(ctx, includeOld = false)) },
         BitsmapParser.RULE_bit to { ctx, doc ->
             val statement = ctx.closest<BitsmapParser.MappedMovementContext>()

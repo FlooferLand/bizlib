@@ -15,7 +15,7 @@ class BitchartTest : FunSpec({
             println("Took ${diff.toDouble() / 1000.0} seconds")
         }
 
-        for (id in CompiledBitmaps.ids) {
+        for (id in CompiledBitcharts.ids) {
             test("Load and cache $id") {
                 BitChartStore.init(id)
                 println("Loaded chart '$id'")

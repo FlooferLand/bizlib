@@ -24,7 +24,7 @@ class BitsMapLanguageServer : LanguageServer, LanguageClientAware {
 
     override fun initialize(params: InitializeParams): CompletableFuture<InitializeResult> {
         runCatching { ParamSet.init() }.exceptionOrNull()?.printStackTrace()
-        CompiledBitmaps.ids.forEach {
+        CompiledBitcharts.ids.forEach {
             BitChartStore.init(it)
         }
         val capabilities = ServerCapabilities().apply {

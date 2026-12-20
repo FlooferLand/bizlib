@@ -17,7 +17,7 @@ enum class BitsMapHighlightToken {
             "linear", "ease-in", "servo", "pneumatic", "effect" -> Keyword
             "flow", "move", "scale", "rotate", "anim", "wigglemul", "type", "hold" -> Function
             "x", "y", "z" -> Property
-            in CompiledBitmaps.ids -> Property
+            in CompiledBitcharts.ids -> Property
             else -> null
         }
     }

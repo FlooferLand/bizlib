@@ -54,16 +54,16 @@ tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }
 
-val buildBitmapFiles = tasks.register<BitmapGeneratorTask>("buildBitmapFiles") {
+val buildBitchartFiles = tasks.register<BitchartGeneratorTask>("buildBitchartFiles") {
     description = "Builds and compiles bitmap files from CSV"
-    bitmapDir.set(layout.projectDirectory.dir("src/main/resources/bitmaps"))
-    bitmapsGeneratedDir.set(layout.buildDirectory.dir("generated/resources/bitmaps"))
+    bitchartDir.set(layout.projectDirectory.dir("src/main/resources/bitcharts"))
+    bitchartsGeneratedDir.set(layout.buildDirectory.dir("generated/resources/bitcharts"))
     sourceGeneratedDir.set(layout.buildDirectory.dir("generated/kotlin/main"))
 }
 
 sourceSets.main {
-    kotlin.srcDir(buildBitmapFiles.map { it.sourceGeneratedDir })
-    resources.srcDir(buildBitmapFiles.map { it.bitmapsGeneratedDir })
+    kotlin.srcDir(buildBitchartFiles.map { it.sourceGeneratedDir })
+    resources.srcDir(buildBitchartFiles.map { it.bitchartsGeneratedDir })
 }
 
 tasks.test {

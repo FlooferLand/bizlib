@@ -26,7 +26,7 @@ object BitChartStore {
         fun fixture(id: FixtureName) = fixtures?.get(id)
     }
 
-    val folder get() = "bitmaps"
+    val folder get() = "bitcharts"
     fun getPath(id: ChartId) = "$folder/$id.json"
 
     fun has(id: ChartId): Boolean {
@@ -43,7 +43,7 @@ object BitChartStore {
 
     @Throws(Exception::class)
     fun init(id: ChartId) {
-        val variants = CompiledBitmaps.variants[id].orEmpty().associateWith { load("${id}_${it}") }
+        val variants = CompiledBitcharts.variants[id].orEmpty().associateWith { load("${id}_${it}") }
         val data = load(id, variants)
         charts[id] = data
         loaded += id
